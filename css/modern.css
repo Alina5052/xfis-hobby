@@ -1,0 +1,481 @@
+/* Modern UX/UI Design - Purple/Blue Theme */
+:root {
+    --primary-purple: #8B5FBF;
+    --primary-blue: #6C8EB9;
+    --accent-teal: #5FD9BF;
+    --dark-bg: #1A1A2E;
+    --card-bg: #2D2D44;
+    --text-light: #FFFFFF;
+    --text-muted: #B8B8D1;
+    --gradient-primary: linear-gradient(135deg, #8B5FBF 0%, #6C8EB9 100%);
+    --gradient-accent: linear-gradient(135deg, #5FD9BF 0%, #6C8EB9 100%);
+    --shadow-soft: 0 8px 32px rgba(139, 95, 191, 0.1);
+    --shadow-hover: 0 12px 40px rgba(139, 95, 191, 0.2);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--dark-bg);
+    color: var(--text-light);
+    font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+/* Modern Navigation */
+.modern-navbar {
+    background: rgba(26, 26, 46, 0.95);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(139, 95, 191, 0.2);
+    padding: 1rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.navbar-brand {
+    font-weight: 700;
+    font-size: 1.8rem;
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.nav-link {
+    color: var(--text-light) !important;
+    font-weight: 500;
+    padding: 0.5rem 1rem !important;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    margin: 0 0.2rem;
+}
+
+.nav-link:hover, .nav-link.active {
+    background: var(--gradient-primary);
+    color: white !important;
+    transform: translateY(-2px);
+}
+
+/* Hero Section */
+.hero-section {
+    background: linear-gradient(135deg, var(--dark-bg) 0%, #2D2D44 100%);
+    padding: 120px 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+        radial-gradient(circle at 20% 80%, rgba(139, 95, 191, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(108, 142, 185, 0.1) 0%, transparent 50%);
+}
+
+.hero-title {
+    font-size: 3.5rem;
+    font-weight: 800;
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 1.5rem;
+}
+
+.hero-subtitle {
+    font-size: 1.3rem;
+    color: var(--text-muted);
+    margin-bottom: 2rem;
+}
+
+/* Cards */
+.modern-card {
+    background: var(--card-bg);
+    border: 1px solid rgba(139, 95, 191, 0.1);
+    border-radius: 16px;
+    padding: 1.5rem;
+    transition: all 0.3s ease;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+}
+
+.modern-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--gradient-primary);
+    transform: scaleX(0);
+    transition: transform 0.3s ease;
+}
+
+.modern-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-hover);
+    border-color: var(--primary-purple);
+}
+
+.modern-card:hover::before {
+    transform: scaleX(1);
+}
+
+.product-card {
+    background: var(--card-bg);
+    border: 1px solid rgba(139, 95, 191, 0.1);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-hover);
+}
+
+/* Buttons */
+.btn-modern {
+    background: var(--gradient-primary);
+    color: white;
+    border: none;
+    padding: 0.75rem 2rem;
+    border-radius: 12px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn-modern:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-hover);
+    color: white;
+}
+
+.btn-accent {
+    background: var(--gradient-accent);
+}
+
+/* Badges */
+.badge-modern {
+    background: var(--gradient-accent);
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 0.8rem;
+}
+
+/* Forms */
+.form-modern {
+    background: rgba(45, 45, 68, 0.5);
+    border: 1px solid rgba(139, 95, 191, 0.2);
+    border-radius: 12px;
+    color: var(--text-light);
+    padding: 0.75rem 1rem;
+}
+
+.form-modern:focus {
+    background: rgba(45, 45, 68, 0.8);
+    border-color: var(--primary-purple);
+    box-shadow: 0 0 0 3px rgba(139, 95, 191, 0.1);
+    color: var(--text-light);
+}
+
+/* Sections */
+.section-modern {
+    padding: 80px 0;
+}
+
+.section-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 3rem;
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Footer */
+.modern-footer {
+    background: linear-gradient(135deg, var(--dark-bg) 0%, #252538 100%);
+    border-top: 1px solid rgba(139, 95, 191, 0.2);
+    padding: 3rem 0 2rem;
+    margin-top: 4rem;
+}
+
+/* Utilities */
+.glass-effect {
+    background: rgba(45, 45, 68, 0.6);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(139, 95, 191, 0.1);
+}
+
+.text-gradient {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Animations */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in-up {
+    animation: fadeInUp 0.6s ease-out;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .hero-title {
+        font-size: 2.5rem;
+    }
+    
+    .section-title {
+        font-size: 2rem;
+    }
+}
+
+/* Improve text readability */
+.text-light {
+    color: #FFFFFF !important;
+}
+
+.text-muted {
+    color: #E0E0E0 !important;
+    opacity: 0.8;
+}
+
+/* Ensure good contrast */
+.modern-card .card-title {
+    color: #FFFFFF !important;
+    font-weight: 600;
+}
+
+.modern-card .card-text {
+    color: #E0E0E0 !important;
+    opacity: 0.9;
+}
+
+/* Better text in product cards */
+.product-card .text-light {
+    color: #FFFFFF !important;
+    font-weight: 500;
+}
+
+.product-card .text-muted {
+    color: #CCCCCC !important;
+}
+
+/* Добавить в конец файла modern.css */
+
+/* Improved Mobile Responsiveness */
+@media (max-width: 768px) {
+    .hero-title {
+        font-size: 2.2rem;
+    }
+    
+    .hero-subtitle {
+        font-size: 1.1rem;
+    }
+    
+    /* Fix header z-index issues */
+    .modern-navbar {
+        z-index: 1030;
+    }
+    
+    /* Better button spacing */
+    .hero-section .btn-modern {
+        margin-bottom: 0.5rem;
+        width: 100%;
+    }
+    
+    /* Fix profile card layout */
+    .profile-card-container {
+        margin-top: 1rem;
+    }
+    
+    /* Improve form controls */
+    .form-modern {
+        font-size: 16px; /* Prevents zoom on iOS */
+    }
+}
+
+@media (max-width: 576px) {
+    .container {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+    
+    /* Fix navigation items */
+    .navbar-nav .nav-link {
+        padding: 0.5rem 0 !important;
+        margin: 0.2rem 0;
+    }
+    
+    /* Better card spacing */
+    .modern-card {
+        margin-bottom: 1rem;
+    }
+}
+
+/* Fix button hover issues on mobile */
+@media (hover: hover) {
+    .btn-modern:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-hover);
+    }
+    
+    .modern-card:hover {
+        transform: translateY(-8px);
+    }
+}
+
+@media (hover: none) {
+    .btn-modern:active {
+        transform: translateY(-1px);
+    }
+}
+
+/* Ensure header stays on top */
+.modern-navbar {
+    z-index: 1030;
+    position: relative;
+}
+
+/* Fix admin header issues */
+.admin-header-fix {
+    margin-top: 0 !important;
+}
+
+/* Auth page fixes */
+.auth-container {
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+    min-height: calc(100vh - 200px);
+}
+
+/* Sales page styling integration */
+.sales-page {
+    background: var(--dark-bg);
+    color: var(--text-light);
+}
+
+/* Profile layout fixes */
+.profile-layout-fix {
+    margin-top: 1rem;
+}
+
+@media (min-width: 992px) {
+    .profile-layout-fix {
+        margin-top: 0;
+    }
+}
+
+/* Добавить в modern.css */
+
+/* Success page styles */
+.success-icon {
+    font-size: 4rem;
+    color: var(--accent-teal);
+}
+
+/* Order status badges */
+.status-badge {
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 0.8rem;
+}
+
+.status-pending { background: var(--primary-blue); }
+.status-processing { background: var(--primary-purple); }
+.status-shipped { background: var(--accent-teal); color: var(--dark-bg); }
+.status-delivered { background: #28a745; }
+.status-cancelled { background: #dc3545; }
+
+/* Modal improvements */
+.modal-content.modern-card {
+    background: var(--card-bg);
+    border: 1px solid rgba(139, 95, 191, 0.2);
+    border-radius: 16px;
+}
+
+.modal-content.modern-card .modal-header {
+    border-bottom: 1px solid rgba(139, 95, 191, 0.2);
+}
+
+.modal-content.modern-card .modal-footer {
+    border-top: 1px solid rgba(139, 95, 191, 0.2);
+}
+
+/* Table improvements */
+.table-modern {
+    background: transparent;
+    border-color: rgba(139, 95, 191, 0.2);
+}
+
+.table-modern th {
+    border-color: rgba(139, 95, 191, 0.2);
+    color: var(--text-light);
+    font-weight: 600;
+}
+
+.table-modern td {
+    border-color: rgba(139, 95, 191, 0.1);
+    color: var(--text-light);
+}
+
+/* Form improvements */
+.form-modern:focus {
+    border-color: var(--primary-purple);
+    box-shadow: 0 0 0 0.2rem rgba(139, 95, 191, 0.25);
+}
+
+/* Alert improvements */
+.alert {
+    border: none;
+    border-radius: 12px;
+}
+
+.alert-success {
+    background: rgba(40, 167, 69, 0.2);
+    color: #28a745;
+    border-left: 4px solid #28a745;
+}
+
+.alert-danger {
+    background: rgba(220, 53, 69, 0.2);
+    color: #dc3545;
+    border-left: 4px solid #dc3545;
+}
+
+.alert-warning {
+    background: rgba(255, 193, 7, 0.2);
+    color: #ffc107;
+    border-left: 4px solid #ffc107;
+}
+
